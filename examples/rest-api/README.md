@@ -34,7 +34,7 @@ The server listens on `:8080`.
 | Variable            | Required | Default             | Description                        |
 | ------------------- | -------- | ------------------- | ---------------------------------- |
 | `ANTHROPIC_API_KEY` | Yes      | —                   | Anthropic API key                  |
-| `AUGUR_MODEL`       | No       | `claude-sonnet-4-6` | Model identifier                   |
+| `AUGUR_MODEL`       | No       | `claude-sonnet-5-5` | Model identifier                   |
 | `AUGUR_MAX_TOKENS`  | No       | `8192`              | Max output tokens                  |
 | `AUGUR_MAX_RETRIES` | No       | `2`                 | Retry attempts for required fields |
 
@@ -119,7 +119,7 @@ json.NewEncoder(w).Encode(resp)
   },
   "context": "Optional additional context for the LLM",
   "options": {
-    "model": "claude-sonnet-4-6",
+    "model": "claude-sonnet-5-5",
     "maxTokens": 4096,
     "sources": {
       "disabled": false,
@@ -145,7 +145,7 @@ json.NewEncoder(w).Encode(resp)
   "errors": [],
   "notes": "",
   "provider": "claude",
-  "model": "claude-sonnet-4-6",
+  "model": "claude-sonnet-5-5",
   "retriesExecuted": 0,
   "latencyMs": 1234,
   "usage": { "inputTokens": 512, "outputTokens": 128, "webSearchRequests": 2 }
@@ -242,7 +242,7 @@ curl -s -X POST http://localhost:8080/query \
       },
       "required": ["name"]
     },
-    "options": { "model": "claude-haiku-4-5-20251001" }
+    "options": { "model": "claude-haiku-5-5" }
   }' | jq .
 ```
 

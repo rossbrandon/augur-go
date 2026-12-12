@@ -8,13 +8,13 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/anthropics/anthropic-sdk-go"
-	"github.com/anthropics/anthropic-sdk-go/option"
+	"github.com/anthropics/anthropic-sdk-go/v2"
+	"github.com/anthropics/anthropic-sdk-go/v2/option"
 	augur "github.com/rossbrandon/augur-go"
 )
 
 const (
-	defaultModel       = "claude-sonnet-4-6"
+	defaultModel       = "claude-sonnet-5-5"
 	defaultMaxSearches = 2
 )
 
@@ -34,7 +34,7 @@ var _ augur.Provider = (*Provider)(nil)
 type Option func(*Provider)
 
 // WithModel sets the default model for this provider.
-// Default: "claude-sonnet-4-6".
+// Default: "claude-sonnet-5-5".
 func WithModel(model string) Option {
 	return func(p *Provider) {
 		p.model = model
@@ -89,13 +89,16 @@ func (p *Provider) Execute(ctx context.Context, params *augur.ProviderParams) (*
 		},
 	}
 
-	msgParams.Temperature = anthropic.Float(params.Temperature)
+	var reqOpts []option.RequestOption
+	if params.Temperature != nil {
+		reqOpts = append(reqOpts, option.WithJSONSet("temperature", *params.Temperature))
+	}
 
 	if params.Sources != nil {
 		msgParams.Tools = buildWebSearchTools(params.Sources)
 	}
 
-	msg, err := p.client.Messages.New(ctx, msgParams)
+	msg, err := p.client.Messages.New(ctx, msgParams, reqOpts...)
 	if err != nil {
 		if params.Sources != nil && isWebSearchNotSupported(err) {
 			return nil, fmt.Errorf("%w: model %q: %w", augur.ErrSourcesNotSupported, model, err)

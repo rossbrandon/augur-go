@@ -37,15 +37,13 @@ func Query[T any](ctx context.Context, c *Client, req *Request) (*Response[T], e
 	}
 
 	model := c.model
-	temperature := 0.0
+	var temperature *float64
 	maxTokens := c.maxTokens
 	if req.Options != nil {
 		if req.Options.Model != "" {
 			model = req.Options.Model
 		}
-		if req.Options.Temperature != nil {
-			temperature = *req.Options.Temperature
-		}
+		temperature = req.Options.Temperature
 		if req.Options.MaxTokens != nil {
 			maxTokens = *req.Options.MaxTokens
 		}

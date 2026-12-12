@@ -28,16 +28,19 @@ type QueryOptions struct {
 	// Model overrides the client's default model for this query.
 	Model string
 
-	// Temperature controls LLM randomness. Default: 0.0 (deterministic).
+	// Temperature controls LLM randomness. When nil (recommended), no
+	// temperature is sent and the model's default applies. The Anthropic API
+	// version used by the Claude provider rejects any explicit value with a
+	// 400, so only set this for providers that accept it.
 	Temperature *float64
 
 	// MaxTokens overrides the client's default max output tokens for this query.
 	MaxTokens *int
 
 	// Sources configures web search and source citations for this query.
-	// When nil, the source configuration defined at the client level is used 
+	// When nil, the source configuration defined at the client level is used
 	// (web search is enabled by default).
-	// Provide a SourceConfig to customize web search behavior 
+	// Provide a SourceConfig to customize web search behavior
 	// or set Disabled: true to turn off web search for this query.
 	//
 	// Not all models support web search; if the requested model is incompatible,

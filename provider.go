@@ -22,8 +22,10 @@ type ProviderParams struct {
 	UserPrompt   string
 	// Model is the model identifier to use. Provider implementations
 	// should define their own default if this is empty.
-	Model       string
-	Temperature float64
+	Model string
+	// Temperature is nil unless the caller set it explicitly. Providers must
+	// omit it from the request when nil; the Anthropic API rejects the parameter.
+	Temperature *float64
 	MaxTokens   int
 	// Sources, when non-nil, instructs the provider to enable web search
 	// so that source citations are grounded in real search results.

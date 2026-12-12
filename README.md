@@ -184,7 +184,7 @@ fmt.Printf("model: %s, latency: %dms, tokens: %d in / %d out\n",
 ```go
 client := augur.New(
     claude.NewProvider(apiKey),
-    augur.WithModel("claude-sonnet-4-6"),
+    augur.WithModel("claude-sonnet-5-5"),
     augur.WithMaxTokens(4096),
     augur.WithMaxRetries(2),
     augur.WithLogger(slog.Default()),
@@ -210,7 +210,7 @@ Per-query overrides via `Request.Options`:
 req := &augur.Request{
     Query: "...",
     Options: &augur.QueryOptions{
-        Model:     "claude-haiku-4-5-20251001",
+        Model:     "claude-haiku-5-5",
         MaxTokens: augur.Int(4096),
     },
 }
